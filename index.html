@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="The CSM Applied Computing student community at the Singapore Institute of Technology — what is on, how to get involved, and the student council that serves it." />
+    <link rel="icon" href="data:," />
+    <title>The CSM Student Community — SIT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #fbfaf7;
+        --surface: #ffffff;
+        --ink: #1c1a17;
+        --ink-soft: #4c4741;
+        --line: #e3ded4;
+        --accent: #c2520a;
+        --accent-ink: #96400a;
+        --accent-soft: #fbeee1;
+        --gold: #b07d2b;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #16130f;
+          --surface: #201c17;
+          --ink: #f0ece4;
+          --ink-soft: #b8b0a2;
+          --line: #38322a;
+          --accent: #f08a3c;
+          --accent-ink: #f6ab6d;
+          --accent-soft: #33241a;
+          --gold: #d3a24e;
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      h1, h2, h3 { font-family: "Libre Franklin", "Public Sans", sans-serif; line-height: 1.15; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--accent-ink); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+      .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .topbar .wrap {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; flex-wrap: wrap; padding-top: .5rem; padding-bottom: .5rem;
+      }
+      .wordmark { font-family: "Libre Franklin", sans-serif; font-weight: 800; letter-spacing: .02em; font-size: 1rem; }
+      .wordmark span { color: var(--accent); }
+      nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+      nav a {
+        display: inline-flex; align-items: center; min-height: 2.25rem;
+        color: var(--ink-soft); text-decoration: none; font-size: .9375rem; font-weight: 500;
+      }
+      nav a:hover { color: var(--accent-ink); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 3.5rem 0 2.75rem; border-bottom: 1px solid var(--line); }
+      .hero .inst {
+        font-size: .9375rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--accent-ink); margin-bottom: 1rem;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.01em; max-width: 16ch; }
+      .hero .lede { margin-top: 1.25rem; font-size: 1.125rem; color: var(--ink-soft); max-width: 56ch; }
+      .hero .next {
+        margin-top: 2rem; display: inline-flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+        background: var(--accent-soft); border: 1px solid var(--line); border-radius: .5rem;
+        padding: .7rem 1rem; font-size: .9375rem;
+      }
+      .hero .next strong { font-family: "Libre Franklin", sans-serif; }
+      .hero .next .count { color: var(--accent-ink); font-weight: 600; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 2.75rem 0; border-bottom: 1px solid var(--line); }
+      section:last-of-type { border-bottom: none; }
+      .sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+      .sec-head h2 { font-size: 1.6rem; font-weight: 700; }
+      .sec-head .rule { flex: 1; height: 2px; background: var(--accent); opacity: .35; }
+
+      /* What the council does */
+      .does { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; }
+      .does .item h3 { font-size: 1.0625rem; font-weight: 700; margin-bottom: .4rem; }
+      .does .item p { color: var(--ink-soft); font-size: .9688rem; }
+      .does .num {
+        font-family: "Libre Franklin", sans-serif; font-weight: 800; font-size: .8125rem;
+        color: var(--gold); letter-spacing: .08em; display: block; margin-bottom: .5rem;
+      }
+      @media (max-width: 44rem) { .does { grid-template-columns: 1fr; } }
+
+      /* Events */
+      .events { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+      @media (max-width: 44rem) { .events { grid-template-columns: 1fr; } }
+      .event {
+        background: var(--surface); border: 1px solid var(--line); border-radius: .75rem;
+        padding: 1.5rem; display: flex; gap: 1.25rem; align-items: flex-start;
+      }
+      .dateblock {
+        flex: 0 0 auto; text-align: center; border: 1px solid var(--line); border-radius: .5rem;
+        overflow: hidden; width: 5rem;
+      }
+      .dateblock .mon {
+        background: var(--accent); color: #fff; font-family: "Libre Franklin", sans-serif;
+        font-weight: 700; font-size: .8125rem; letter-spacing: .12em; padding: .3rem 0;
+      }
+      @media (prefers-color-scheme: dark) { .dateblock .mon { color: #1c1216; } }
+      .dateblock .day { font-family: "Libre Franklin", sans-serif; font-weight: 800; font-size: 1.9rem; line-height: 1.2; padding: .35rem 0 .1rem; }
+      .dateblock .yr { font-size: .8125rem; color: var(--ink-soft); padding-bottom: .45rem; }
+      .event h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: .3rem; }
+      .event .when { color: var(--ink-soft); font-size: .9375rem; }
+      .event .count { color: var(--accent-ink); font-weight: 600; font-size: .9375rem; margin-top: .25rem; }
+      .ics-btn {
+        margin-top: 1rem; display: inline-flex; align-items: center; gap: .45rem;
+        min-height: 2.5rem; padding: .45rem .95rem;
+        background: transparent; color: var(--accent-ink);
+        border: 1.5px solid var(--accent); border-radius: .45rem;
+        font-family: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer;
+      }
+      .ics-btn:hover { background: var(--accent-soft); }
+      .ics-btn svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
+
+      /* Exco */
+      .exco { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+      @media (max-width: 44rem) { .exco { grid-template-columns: 1fr; } }
+      .person { padding: 1.1rem 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+      .person .name { font-family: "Libre Franklin", sans-serif; font-weight: 700; font-size: 1.125rem; }
+      .person .role { color: var(--accent-ink); font-weight: 600; font-size: .9375rem; text-align: right; white-space: nowrap; }
+      @media (max-width: 26rem) { .person { flex-direction: column; gap: .1rem; } .person .role { text-align: left; } }
+
+      /* Getting involved */
+      .involved { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+      @media (max-width: 44rem) { .involved { grid-template-columns: 1fr; } }
+      .fact { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 1.5rem; }
+      .fact .big { font-family: "Libre Franklin", sans-serif; font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--accent-ink); }
+      .fact h3 { font-size: 1.0625rem; font-weight: 700; margin: .6rem 0 .35rem; }
+      .fact p { color: var(--ink-soft); font-size: .9688rem; }
+      .involved-note { margin-top: 1.25rem; color: var(--ink-soft); max-width: 62ch; }
+
+      /* Timeline */
+      .timeline { list-style: none; margin: 0; padding: 0; max-width: 46rem; }
+      .timeline li {
+        position: relative; padding: 0 0 1.75rem 1.75rem;
+        border-left: 2px solid var(--line);
+      }
+      .timeline li:last-child { padding-bottom: .25rem; }
+      .timeline li::before {
+        content: ""; position: absolute; left: -.4375rem; top: .3rem;
+        width: .75rem; height: .75rem; border-radius: 50%;
+        background: var(--accent); border: 2px solid var(--paper);
+      }
+      .timeline .t-when {
+        font-family: "Libre Franklin", sans-serif; font-weight: 700; font-size: .8125rem;
+        letter-spacing: .1em; text-transform: uppercase; color: var(--gold);
+      }
+      .timeline h3 { font-size: 1.125rem; font-weight: 700; margin: .25rem 0 .3rem; }
+      .timeline p { color: var(--ink-soft); font-size: .9688rem; max-width: 58ch; }
+
+      /* Instagram carousel */
+      .ig-intro { color: var(--ink-soft); max-width: 62ch; margin-bottom: 1.5rem; }
+      .ig-intro a { font-weight: 600; }
+      .carousel { position: relative; }
+      .carousel-viewport { overflow: hidden; border-radius: .75rem; }
+      .carousel-track { display: flex; transition: transform .45s ease; }
+      @media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }
+      .ig-card {
+        flex: 0 0 100%; background: var(--surface); border: 1px solid var(--line);
+        border-radius: .75rem; padding: 2rem 1.5rem; text-align: center;
+        display: flex; flex-direction: column; align-items: center; gap: .5rem;
+        text-decoration: none; color: var(--ink);
+      }
+      @media (min-width: 44rem) { .ig-card { flex-basis: 50%; } }
+      @media (min-width: 64rem) { .ig-card { flex-basis: 33.3333%; } }
+      .ig-card .ig-icon { width: 2rem; height: 2rem; color: var(--accent-ink); }
+      .ig-card .ig-handle { font-family: "Libre Franklin", sans-serif; font-weight: 700; font-size: 1.125rem; }
+      .ig-card p { color: var(--ink-soft); font-size: .9375rem; max-width: 30ch; }
+      .ig-card .ig-go { color: var(--accent-ink); font-weight: 600; font-size: .9375rem; margin-top: .25rem; }
+      .ig-card:hover .ig-go { text-decoration: underline; }
+      .club-card .club-name { font-family: "Libre Franklin", sans-serif; font-weight: 700; font-size: 1.0625rem; line-height: 1.3; }
+      .club-card .club-handle { color: var(--accent-ink); font-weight: 600; font-size: .9375rem; }
+      .wide-note { color: var(--ink-soft); font-size: .9375rem; margin-top: 1rem; max-width: 62ch; }
+      .carousel-controls { display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+      .car-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 2.75rem; height: 2.75rem; border-radius: 50%;
+        background: transparent; color: var(--accent-ink);
+        border: 1.5px solid var(--accent); cursor: pointer; font-family: inherit;
+      }
+      .car-btn:hover { background: var(--accent-soft); }
+      .car-btn:disabled { opacity: .35; cursor: default; }
+      .car-btn:disabled:hover { background: transparent; }
+      .car-btn svg { width: 1.1rem; height: 1.1rem; }
+      .car-status { color: var(--ink-soft); font-size: .875rem; }
+
+      /* The CSM pathway */
+      .pathway-quote {
+        margin: 0 0 1.75rem; max-width: 62ch;
+        font-size: 1.1875rem; font-style: italic; line-height: 1.55;
+      }
+      .pathway-quote .attr { display: block; margin-top: .5rem; font-size: .9375rem; font-style: normal; color: var(--ink-soft); }
+      .pathway-lead { color: var(--ink-soft); max-width: 62ch; margin-bottom: 1.5rem; }
+      .pathway-delivery { color: var(--ink-soft); max-width: 62ch; margin-top: 1.5rem; }
+
+      /* The council (brief, at the end) */
+      .council-intro { color: var(--ink-soft); max-width: 62ch; margin-bottom: .5rem; }
+
+      /* Footer */
+      footer { padding: 2rem 0 2.5rem; }
+      footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--ink-soft); font-size: .875rem; }
+      footer .fname { font-family: "Libre Franklin", sans-serif; font-weight: 700; color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <div class="wordmark">CSM <span>SMC</span></div>
+        <nav aria-label="Page sections">
+          <a href="#about">For students</a>
+          <a href="#pathway">The pathway</a>
+          <a href="#events">Coming up</a>
+          <a href="#timeline">Our story so far</a>
+          <a href="#involved">Get involved</a>
+          <a href="#council">The council</a>
+          <a href="#instagram">Instagram</a>
+          <a href="#wider">Wider community</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="wrap">
+          <p class="inst">Singapore Institute of Technology</p>
+          <h1>The CSM student community</h1>
+          <p class="lede">CSM Applied Computing students at SIT &mdash; one community, and the student council that serves it. This page is about the students: what is on, and how to be part of it.</p>
+          <p class="next">
+            <span>Next up:</span>
+            <strong>SMC BBQ &mdash; Saturday 2 January 2027</strong>
+            <span class="count" id="hero-count" hidden></span>
+          </p>
+        </div>
+      </div>
+
+      <section id="about" aria-labelledby="about-h">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="about-h">What the council does for you</h2><div class="rule" aria-hidden="true"></div></div>
+          <div class="does">
+            <div class="item">
+              <span class="num">01</span>
+              <h3>Represents CSM students</h3>
+              <p>The council speaks for the CSM student body within the Applied Computing pathway.</p>
+            </div>
+            <div class="item">
+              <span class="num">02</span>
+              <h3>Runs engagements &amp; events</h3>
+              <p>Student engagements and events run across the year, for CSM students to meet, take part and get involved.</p>
+            </div>
+            <div class="item">
+              <span class="num">03</span>
+              <h3>Connects students &amp; programme</h3>
+              <p>The council is a point of contact between CSM students and the programme.</p>
+            </div>
+          </div>
+          <p class="involved-note">What sets CSM apart from the rest of SIT is that its students come from the working community &mdash; working adults who study alongside their jobs. The council serves a community of working learners, and that shapes what it does and how it supports its students.</p>
+          <p class="involved-note">Looking ahead, the council is planning industry mixers: evening networking where CSM learners meet people from the industry they work in &mdash; a format that fits a working community.</p>
+        </div>
+      </section>
+
+      <section id="pathway" aria-labelledby="pathway-h">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="pathway-h">The CSM pathway</h2><div class="rule" aria-hidden="true"></div></div>
+          <p class="pathway-lead">CSM stands for Competency-based Stackable Micro-credential. The pathway leads to SIT&rsquo;s own Bachelor of Science (Honours) in Applied Computing. It is Singapore&rsquo;s first CSM pathway, launched in 2022 and developed with industry partners including NCS, Singtel and the Singapore Computer Society.</p>
+          <blockquote class="pathway-quote">
+            &ldquo;The programme is designed for working adults who would like to upskill or reskill themselves while remaining in full-time employment.&rdquo;
+            <span class="attr">&mdash; Singapore Institute of Technology</span>
+          </blockquote>
+          <div class="does">
+            <div class="item">
+              <span class="num">144 CREDITS</span>
+              <h3>Eight stackable micro-credentials</h3>
+              <p>Each micro-credential earns a Specialist Certificate, and the credits stay valid for five years.</p>
+            </div>
+            <div class="item">
+              <span class="num">20 CREDITS</span>
+              <h3>Workforce Essentials</h3>
+              <p>The learner&rsquo;s industry work experience counts toward the degree.</p>
+            </div>
+            <div class="item">
+              <span class="num">16 CREDITS</span>
+              <h3>Capstone Project</h3>
+              <p>A year-long project that brings the pathway together.</p>
+            </div>
+          </div>
+          <p class="pathway-delivery">The three parts add up to 180 credits. Learning is built around work: predominantly asynchronous, self-paced online learning, with live online sessions and in-person sessions at SIT Punggol Campus. Learners finish in three to five years at their own pace, with three intakes a year &mdash; January, May and September.</p>
+          <div class="involved" style="margin-top: 1.5rem;">
+            <div class="fact">
+              <div class="big">400+</div>
+              <h3>Learners on the pathway</h3>
+              <p>More than 400 learners are currently studying through the CSM pathway.</p>
+            </div>
+            <div class="fact">
+              <div class="big">21</div>
+              <h3>Pioneer graduates</h3>
+              <p>The pioneer cohort of 21 adult learners graduated in October 2026.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="events" aria-labelledby="events-h">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="events-h">Coming up</h2><div class="rule" aria-hidden="true"></div></div>
+          <div class="events">
+            <article class="event">
+              <div class="dateblock" aria-hidden="true">
+                <div class="mon">JAN</div>
+                <div class="day">2</div>
+                <div class="yr">2027</div>
+              </div>
+              <div>
+                <h3>SMC BBQ</h3>
+                <p class="when">Saturday 2 January 2027 &middot; 5:00&ndash;10:00pm</p>
+                <p class="when">East Coast Park Area C, BBQ Pit 9</p>
+                <p class="count" data-countdown="2027-01-02" hidden></p>
+                <button class="ics-btn" type="button" data-ics data-title="SMC BBQ" data-date="20270102" data-start="20270102T170000" data-end="20270102T220000" data-location="East Coast Park Area C, BBQ Pit 9">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  Add to calendar
+                </button>
+              </div>
+            </article>
+            <article class="event">
+              <div class="dateblock" aria-hidden="true">
+                <div class="mon">JAN</div>
+                <div class="day">4</div>
+                <div class="yr">2027</div>
+              </div>
+              <div>
+                <h3>CSM Orientation</h3>
+                <p class="when">Monday 4 January 2027</p>
+                <p class="count" data-countdown="2027-01-04" hidden></p>
+                <button class="ics-btn" type="button" data-ics data-title="CSM Orientation" data-date="20270104">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  Add to calendar
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline" aria-labelledby="timeline-h">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="timeline-h">Our story so far</h2><div class="rule" aria-hidden="true"></div></div>
+          <ol class="timeline">
+            <li>
+              <span class="t-when">Every year</span>
+              <h3>The annual AC CSM BBQ</h3>
+              <p>The BBQ is a long-running council tradition, held every year &mdash; the outgoing exco&rsquo;s word for it is simply &ldquo;our annual AC CSM BBQ&rdquo;, and it is back again this January.</p>
+            </li>
+            <li>
+              <span class="t-when">29 August 2026</span>
+              <h3>CSM Milestone Engagement Event</h3>
+              <p>The council ran the Applied Computing CSM Milestone Engagement Event at SIT: lunch and networking before the new academic year, a welcome for Year 1 freshies, and a celebration of the programme&rsquo;s first graduating batch.</p>
+            </li>
+            <li>
+              <span class="t-when">A standing role</span>
+              <h3>Orientation support</h3>
+              <p>Helping at CSM orientations is part of what the council does, carried from one exco to the next &mdash; including the orientation coming up on 4 January 2027.</p>
+            </li>
+            <li>
+              <span class="t-when">November &ndash; December 2026</span>
+              <h3>A new exco takes over</h3>
+              <p>The 2027 exco &mdash; Jon Chua, Gwendalynn Lim, Pearlyn Seah Yi Yu and Chia Jun Wei &mdash; was onboarded at the OSE New Leaders Briefing and took over from the outgoing team through the formal handover.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="involved" aria-labelledby="involved-h">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="involved-h">Getting involved</h2><div class="rule" aria-hidden="true"></div></div>
+          <div class="involved">
+            <div class="fact">
+              <div class="big">3</div>
+              <h3>Engagements a year</h3>
+              <p>An active member takes part in at least three engagements a year.</p>
+            </div>
+            <div class="fact">
+              <div class="big">30</div>
+              <h3>Active members</h3>
+              <p>The council works to keep at least thirty active members.</p>
+            </div>
+          </div>
+          <p class="involved-note">Engagements run across the year &mdash; taking part in three or more in a year is what makes a member active.</p>
+        </div>
+      </section>
+
+      <section id="council" aria-labelledby="council-h">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="council-h">The council</h2><div class="rule" aria-hidden="true"></div></div>
+          <p class="council-intro">The CSM Student Management Council (CSM SMC) is the student council for SIT&rsquo;s CSM Applied Computing pathway. It exists to serve the community above &mdash; these are the students who run it.</p>
+          <div class="exco">
+            <div class="person"><span class="name">Jon Chua</span><span class="role">President</span></div>
+            <div class="person"><span class="name">Gwendalynn Lim</span><span class="role">Vice President</span></div>
+            <div class="person"><span class="name">Pearlyn Seah Yi Yu</span><span class="role">Vice President, Engagement</span></div>
+            <div class="person"><span class="name">Chia Jun Wei</span><span class="role">Exco Member</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="instagram" aria-labelledby="instagram-h">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="instagram-h">Follow along on Instagram</h2><div class="rule" aria-hidden="true"></div></div>
+          <p class="ig-intro">Event photos, announcements and community moments live on the council&rsquo;s Instagram, <a href="https://www.instagram.com/sit.ac.csm/" target="_blank" rel="noopener">@sit.ac.csm</a>. Tap through to see the latest posts.</p>
+          <div class="carousel" aria-roledescription="carousel" aria-label="CSM SMC on Instagram">
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="ig-track">
+                <a class="ig-card" href="https://www.instagram.com/sit.ac.csm/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="ig-handle">@sit.ac.csm</span>
+                  <p>The council&rsquo;s Instagram &mdash; where our posts land first.</p>
+                  <span class="ig-go">See the latest posts &rarr;</span>
+                </a>
+                <a class="ig-card" href="https://www.instagram.com/sit.ac.csm/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span class="ig-handle">Events &amp; announcements</span>
+                  <p>Dates, sign-ups and reminders for what the council is running.</p>
+                  <span class="ig-go">Open Instagram &rarr;</span>
+                </a>
+                <a class="ig-card" href="https://www.instagram.com/sit.ac.csm/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <span class="ig-handle">Photos from the community</span>
+                  <p>Pictures from engagements, orientations and the annual BBQ.</p>
+                  <span class="ig-go">Open Instagram &rarr;</span>
+                </a>
+                <a class="ig-card" href="https://www.instagram.com/sit.ac.csm/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  <span class="ig-handle">Join the community</span>
+                  <p>Follow @sit.ac.csm to keep up with fellow CSM students.</p>
+                  <span class="ig-go">Follow us &rarr;</span>
+                </a>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <button class="car-btn" type="button" id="ig-prev" aria-label="Previous slide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button class="car-btn" type="button" id="ig-next" aria-label="Next slide">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <span class="car-status" id="ig-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="wider" aria-labelledby="wider-h">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="wider-h">Part of a wider community</h2><div class="rule" aria-hidden="true"></div></div>
+          <p class="ig-intro">CSM students don&rsquo;t stop at one council. Our members are also part of the wider SIT club community &mdash; coding, speaking, volunteering, performing and competing alongside students from across the university. These are some of the clubs our community connects with.</p>
+          <div class="carousel" aria-roledescription="carousel" aria-label="SIT clubs in the wider community">
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="wide-track">
+                <a class="ig-card club-card" href="https://www.instagram.com/sitictsmc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT ICT SMC</span>
+                  <span class="club-handle">@sitictsmc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitacsmc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Fintech</span>
+                  <span class="club-handle">@sitacsmc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.cssmc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT-UofG Computing Science SMC</span>
+                  <span class="club-handle">@sit.cssmc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitaaismc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT AAI SMC</span>
+                  <span class="club-handle">@sitaaismc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.mec.smc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT MEC</span>
+                  <span class="club-handle">@sit.mec.smc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.bit_/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Business and Infocomm Technology (BIT)</span>
+                  <span class="club-handle">@sit.bit_</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.sbe/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Sustainable Built Environment</span>
+                  <span class="club-handle">@sit.sbe</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.formularacing/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Formula Racing Team</span>
+                  <span class="club-handle">@sit.formularacing</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.asme/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT American Society of Mechanical Engineers</span>
+                  <span class="club-handle">@sit.asme</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/artsfest.sit/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Arts Fest</span>
+                  <span class="club-handle">@artsfest.sit</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.safety/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Safety Fair</span>
+                  <span class="club-handle">@sit.safety</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.nritya/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT NRITYA</span>
+                  <span class="club-handle">@sit.nritya</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/aec.sit/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT AEC (Action for Environment Conservation)</span>
+                  <span class="club-handle">@aec.sit</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitinvest/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Investment &amp; Commerce Club</span>
+                  <span class="club-handle">@sitinvest</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitbasketball/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Basketball</span>
+                  <span class="club-handle">@sitbasketball</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.brio/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Brio</span>
+                  <span class="club-handle">@sit.brio</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitech.developersclub/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SITech Developers Club</span>
+                  <span class="club-handle">@sitech.developersclub</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/ieee.sit/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">IEEE SIT Student Branch</span>
+                  <span class="club-handle">@ieee.sit</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.swe/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">Society of Women Engineers (SWE@SIT)</span>
+                  <span class="club-handle">@sit.swe</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.publicspeakingclub/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Public Speaking Club</span>
+                  <span class="club-handle">@sit.publicspeakingclub</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.signlanguage/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Sign Language Club</span>
+                  <span class="club-handle">@sit.signlanguage</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitrotaractclub/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">Rotaract Club of SIT</span>
+                  <span class="club-handle">@sitrotaractclub</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.projectyouth/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Project YOUth</span>
+                  <span class="club-handle">@sit.projectyouth</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.sams/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SITizen Ambassadors</span>
+                  <span class="club-handle">@sit.sams</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.dare/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Adventure Club (DARE)</span>
+                  <span class="club-handle">@sit.dare</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sittaekwondo/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Taekwondo Club</span>
+                  <span class="club-handle">@sittaekwondo</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitdb/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Dragon Boat</span>
+                  <span class="club-handle">@sitdb</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.vocalistinsight/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Vocalist Insight</span>
+                  <span class="club-handle">@sit.vocalistinsight</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.audiowerks/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Audiowerks</span>
+                  <span class="club-handle">@sit.audiowerks</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.ballroom/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Ballroom</span>
+                  <span class="club-handle">@sit.ballroom</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.ce.smc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT-TUM CE</span>
+                  <span class="club-handle">@sit.ce.smc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sithtmsmc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT HTM SMC</span>
+                  <span class="club-handle">@sithtmsmc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit_cve/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT-UofG CVE SMC</span>
+                  <span class="club-handle">@sit_cve</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit_tum_smc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT-TUM SMC</span>
+                  <span class="club-handle">@sit_tum_smc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.computerengineeringsmc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Computer Engineering SMC</span>
+                  <span class="club-handle">@sit.computerengineeringsmc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitepesmc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT EPE SMC</span>
+                  <span class="club-handle">@sitepesmc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.pharmeng/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT-PHE SMC</span>
+                  <span class="club-handle">@sit.pharmeng</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.asesmc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT-ASE</span>
+                  <span class="club-handle">@sit.asesmc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitdscsmc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">DSC SMC</span>
+                  <span class="club-handle">@sitdscsmc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitacc.smc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Accountancy SMC</span>
+                  <span class="club-handle">@sitacc.smc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.uofg.mec/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT-UofG-MEC SMC</span>
+                  <span class="club-handle">@sit.uofg.mec</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit_rs_smc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Robotics Systems</span>
+                  <span class="club-handle">@sit_rs_smc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/ae.smc/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">Aerospace Engineering SMC</span>
+                  <span class="club-handle">@ae.smc</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.ultimate/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT ULTIMATE</span>
+                  <span class="club-handle">@sit.ultimate</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitfutsalclub/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Futsal Club</span>
+                  <span class="club-handle">@sitfutsalclub</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitcanoeing/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Canoeing</span>
+                  <span class="club-handle">@sitcanoeing</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit_archery/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT ARCHERY</span>
+                  <span class="club-handle">@sit_archery</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitbowlingclub/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Bowling Club</span>
+                  <span class="club-handle">@sitbowlingclub</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.pocoapoco/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Contemporary Dance (Poco A Poco)</span>
+                  <span class="club-handle">@sit.pocoapoco</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.artsculture/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Arts &amp; Culture</span>
+                  <span class="club-handle">@sit.artsculture</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit_karate/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT KARATE</span>
+                  <span class="club-handle">@sit_karate</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.cdlionhearters/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT-CD Lionhearters</span>
+                  <span class="club-handle">@sit.cdlionhearters</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/hope.sit/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">Hope SIT</span>
+                  <span class="club-handle">@hope.sit</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit_tchoukball/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Tchoukball</span>
+                  <span class="club-handle">@sit_tchoukball</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitwhiskurs/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Whiskurs</span>
+                  <span class="club-handle">@sitwhiskurs</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.hawks/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Hockey</span>
+                  <span class="club-handle">@sit.hawks</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.breakers/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT BREAKERS</span>
+                  <span class="club-handle">@sit.breakers</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitrugby/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT RUGBY</span>
+                  <span class="club-handle">@sitrugby</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/ies.sit/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">IES-SIT Student Chapter</span>
+                  <span class="club-handle">@ies.sit</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitpickleball/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Pickleball</span>
+                  <span class="club-handle">@sitpickleball</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitwft/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Women&rsquo;s Football Team</span>
+                  <span class="club-handle">@sitwft</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitintegrates/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SITintegrates</span>
+                  <span class="club-handle">@sitintegrates</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitjiujitsu/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Jiu-Jitsu Club</span>
+                  <span class="club-handle">@sitjiujitsu</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitvivavoce/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT VIVA VOCE</span>
+                  <span class="club-handle">@sitvivavoce</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.name/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT NAME</span>
+                  <span class="club-handle">@sit.name</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/soul.extreme/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">Soul Extreme</span>
+                  <span class="club-handle">@soul.extreme</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitnetball/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Netball</span>
+                  <span class="club-handle">@sitnetball</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.disa/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Diversity &amp; Inclusion Student Advocates</span>
+                  <span class="club-handle">@sit.disa</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.muzeka/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT MUZEKA</span>
+                  <span class="club-handle">@sit.muzeka</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.internationalstudents/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT International Students Network</span>
+                  <span class="club-handle">@sit.internationalstudents</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.filmsociety/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Film Society</span>
+                  <span class="club-handle">@sit.filmsociety</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sit.gg/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Gamers&rsquo; Guild</span>
+                  <span class="club-handle">@sit.gg</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+                <a class="ig-card club-card" href="https://www.instagram.com/sitblockchain/" target="_blank" rel="noopener">
+                  <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  <span class="club-name">SIT Blockchain Club</span>
+                  <span class="club-handle">@sitblockchain</span>
+                  <span class="ig-go">View on Instagram &rarr;</span>
+                </a>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <button class="car-btn" type="button" id="wide-prev" aria-label="Previous clubs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button class="car-btn" type="button" id="wide-next" aria-label="Next clubs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+              <span class="car-status" id="wide-status" aria-live="polite"></span>
+            </div>
+          </div>
+          <p class="wide-note">SIT has more than 170 student organisations &mdash; this is a verified selection of the clubs our members connect with, not the full list.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span class="fname">CSM Student Management Council</span>
+        <span>CSM Applied Computing &middot; Singapore Institute of Technology</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Live countdowns to the January 2027 events (date maths only).
+        function daysUntil(iso) {
+          var now = new Date();
+          var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          var parts = iso.split("-");
+          var target = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+          return Math.round((target - today) / 86400000);
+        }
+        function label(days) {
+          if (days < 0) return null;
+          if (days === 0) return "Today";
+          if (days === 1) return "Tomorrow";
+          return "In " + days + " days";
+        }
+        var hero = document.getElementById("hero-count");
+        var heroText = label(daysUntil("2027-01-02"));
+        if (hero && heroText) { hero.textContent = "· " + heroText; hero.hidden = false; }
+        var nodes = document.querySelectorAll("[data-countdown]");
+        for (var i = 0; i < nodes.length; i++) {
+          var t = label(daysUntil(nodes[i].getAttribute("data-countdown")));
+          if (t) { nodes[i].textContent = t; nodes[i].hidden = false; }
+        }
+
+        // "Add to calendar": builds an all-day .ics file in the browser and downloads it.
+        function nextDay(yyyymmdd) {
+          var y = +yyyymmdd.slice(0, 4), m = +yyyymmdd.slice(4, 6), d = +yyyymmdd.slice(6, 8);
+          var dt = new Date(y, m - 1, d + 1);
+          function p(n) { return (n < 10 ? "0" : "") + n; }
+          return "" + dt.getFullYear() + p(dt.getMonth() + 1) + p(dt.getDate());
+        }
+        var buttons = document.querySelectorAll("[data-ics]");
+        for (var j = 0; j < buttons.length; j++) {
+          buttons[j].addEventListener("click", function () {
+            var title = this.getAttribute("data-title");
+            var date = this.getAttribute("data-date");
+            var start = this.getAttribute("data-start");
+            var end = this.getAttribute("data-end");
+            var location = this.getAttribute("data-location");
+            var stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+            var lines = [
+              "BEGIN:VCALENDAR",
+              "VERSION:2.0",
+              "PRODID:-//CSM SMC//Events//EN",
+              "BEGIN:VEVENT",
+              "UID:" + date + "-" + title.replace(/\s+/g, "-").toLowerCase() + "@csm-smc",
+              "DTSTAMP:" + stamp
+            ];
+            if (start && end) {
+              lines.push("DTSTART:" + start, "DTEND:" + end);
+            } else {
+              lines.push("DTSTART;VALUE=DATE:" + date, "DTEND;VALUE=DATE:" + nextDay(date));
+            }
+            lines.push("SUMMARY:" + title);
+            if (location) lines.push("LOCATION:" + location);
+            lines.push("END:VEVENT", "END:VCALENDAR");
+            var ics = lines.join("\r\n");
+            var blob = new Blob([ics], { type: "text/calendar" });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = title.replace(/\s+/g, "-").toLowerCase() + ".ics";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          });
+        }
+
+        // Carousels: step through the cards with prev/next buttons.
+        function initCarousel(trackId, prevId, nextId, statusId) {
+          var track = document.getElementById(trackId);
+          if (!track) return;
+          var cards = track.children.length;
+          var prevBtn = document.getElementById(prevId);
+          var nextBtn = document.getElementById(nextId);
+          var status = document.getElementById(statusId);
+          var index = 0;
+          function perView() {
+            var w = window.innerWidth;
+            return w >= 1024 ? 3 : (w >= 704 ? 2 : 1);
+          }
+          function maxIndex() { return Math.max(0, cards - perView()); }
+          function render() {
+            if (index > maxIndex()) index = maxIndex();
+            if (index < 0) index = 0;
+            track.style.transform = "translateX(-" + (index * (100 / perView())) + "%)";
+            prevBtn.disabled = index <= 0;
+            nextBtn.disabled = index >= maxIndex();
+            status.textContent = "Showing " + (index + 1) + "\u2013" + Math.min(index + perView(), cards) + " of " + cards;
+          }
+          prevBtn.addEventListener("click", function () { index -= 1; render(); });
+          nextBtn.addEventListener("click", function () { index += 1; render(); });
+          window.addEventListener("resize", render);
+          render();
+        }
+        initCarousel("ig-track", "ig-prev", "ig-next", "ig-status");
+        initCarousel("wide-track", "wide-prev", "wide-next", "wide-status");
+      })();
+    </script>
+  </body>
+</html>
